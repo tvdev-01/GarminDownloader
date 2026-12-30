@@ -12,7 +12,8 @@ Download your Garmin activity fit files from Garmin Connect.
 
 To build/register:
  -  clone repository
- -  open with xcode
+ -  open with Xcode
+ -  add  the dependancy "fit-swift-sdk" (https://github.com/garmin/fit-swift-sdk.git)
  -  build
  -  run
 
