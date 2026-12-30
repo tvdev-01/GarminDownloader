@@ -2,12 +2,6 @@
 
 Download your Garmin activity fit files from Garmin Connect.
 
-## Images
-
-![Key Dialog](./Images/key-dialog.png)
-![Main Window](./Images/main-window.png)
-![Save Dialog](./Images/save-dialog.png)
-
 ## Build / Registration
 
 To build/register:
@@ -23,8 +17,8 @@ You should generate a release build and copy to Applications.
 
 ### First Run
 
-On first run the application will prompt for a Garmin "Personal API Key".
-
+On first run the application will prompt for your Garmin "Personal API Key".
+![Key Dialog](./Images/key-dialog.png)
 To generate, log in to your Garmin account on Garmin Connect.
 Open your profile settings and create a "Personal API Key".
 Copy and paste your key into the application dialog.
@@ -34,10 +28,17 @@ You will not need to enter it again.
 
 ### Subsequent Runs
 
-On subsequent runs, main window appears.
-Select "Activity Type" and optionally set max and min distance and accent.
+On subsequent runs, "Main Window" appears.
+
+Select an "Activity Type" and optionally set max and min distance and ascent.
 Press search to retrieve a list of matching activities.
+![Main Window](./Images/main-window.png)
+Select activities you wish to save and press the "Save..." button. The "Save Activities" dialog will appear.
+![Save Dialog](./Images/save-dialog.png)
+Select a download directory and whether you want to save fit files as "Activities" or "Courses".
 
-Select activities you wish to save and press the "Save" button.
-Select a download directory and select whether you want to save fit files as "Activities" or "Courses".
+Finally press "Save"
 
+### Updating Your Personal API Key
+
+Pressing the "Key" button (top right of main window) allows you to change the stored "Personal API Key" in your keychain. Garmin "Personal API Keys" are valid for up to one year after which they must be regenerated.
