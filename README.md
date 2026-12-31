@@ -13,6 +13,9 @@ To build/register:
 
 You should generate a release build and copy to Applications.
 
+After your final (release) build—and before running the app—delete the GarminDowloader entry from Keychain Access to stop repeated login prompts.
+NB: Copy the key value first, or you'll have to regenerate a new one.
+
 ## Usage
 
 ### First Run
