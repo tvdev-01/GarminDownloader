@@ -151,6 +151,8 @@ final class DownloadModel: ObservableObject {
             query["maxDistance"] = limits.maxDistance.map { String(Int($0.rounded(.up))) }
             query["minElevation"] = limits.minAscent.map { String(Int($0.rounded(.down))) }
             query["maxElevation"] = limits.maxAscent.map { String(Int($0.rounded(.up))) }
+            query["startDate"] = limits.startDay
+            query["endDate"] = limits.endDay
             results = []
             selection = []
             searched = false
@@ -163,7 +165,7 @@ final class DownloadModel: ObservableObject {
                 try Task.checkCancellation()
                 // Check again locally so the result is exact whatever the server does.
                 let matches = page.filter {
-                    limits.allows(distance: $0.distance, ascent: $0.elevationGain)
+                    limits.allows(distance: $0.distance, ascent: $0.elevationGain, day: $0.localDay)
                 }
                 results += matches
                 selection.formUnion(matches.map { $0.activityId })

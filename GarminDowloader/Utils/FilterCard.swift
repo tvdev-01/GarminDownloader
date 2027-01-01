@@ -18,6 +18,25 @@ struct FilterCard: View {
                 .pickerStyle(.menu)
             }
             Divider()
+            ViewThatFits(in: .horizontal) {
+                row("calendar", "Start / End Dates") {
+                    HStack(spacing: 6) {
+                        OptionalDateField(date: $filters.startDate)
+                        Text("–").foregroundStyle(.secondary)
+                        OptionalDateField(date: $filters.endDate)
+                    }
+                }
+                VStack(spacing: 0) {
+                    row("calendar", "Start date") {
+                        OptionalDateField(date: $filters.startDate)
+                    }
+                    Divider()
+                    row("calendar", "End date") {
+                        OptionalDateField(date: $filters.endDate)
+                    }
+                }
+            }
+            Divider()
             row("arrow.left.and.right", "Distance") {
                 range(low: $filters.minKm, high: $filters.maxKm,
                       lowField: .minDistance, highField: .maxDistance, unit: "km")
@@ -75,5 +94,30 @@ struct FilterCard: View {
         #if os(iOS)
             .keyboardType(.decimalPad)
         #endif
+    }
+}
+
+/// A date that can also be empty, meaning no limit.
+private struct OptionalDateField: View {
+    @Binding var date: Date?
+
+    var body: some View {
+        if let current = date {
+            HStack(spacing: 6) {
+                DatePicker("", selection: Binding(get: { current }, set: { date = $0 }),
+                           displayedComponents: .date)
+                    .labelsHidden()
+                    .datePickerStyle(.compact)
+                Button { date = nil } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .foregroundStyle(.secondary)
+                }
+                .buttonStyle(.borderless)
+                .accessibilityLabel("Clear date")
+            }
+        } else {
+            Button("Any") { date = Date() }
+                .buttonStyle(.bordered)
+        }
     }
 }

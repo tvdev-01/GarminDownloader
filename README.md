@@ -33,7 +33,7 @@ You will not need to enter it again.
 
 On subsequent runs, "Main Window" appears.
 
-Select an "Activity Type" and optionally set max and min distance and ascent.
+Select an "Activity Type" and optionally set max and min dates, distance and ascent.
 Press search to retrieve a list of matching activities.
 ![Main Window](./Images/main-window.png)
 Select activities you wish to save and press the "Save..." button. The "Save Activities" dialog will appear.

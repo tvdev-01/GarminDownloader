@@ -9,6 +9,9 @@ struct FilterSettings: Codable, Equatable {
     var maxKm = ""
     var minAscent = ""
     var maxAscent = ""
+    /// Earliest and latest local start date, both inclusive. Nil means no limit.
+    var startDate: Date?
+    var endDate: Date?
 
     private static let key = "filterSettings.v1"
 
@@ -62,6 +65,8 @@ struct Limits {
     var maxDistance: Double?
     var minAscent: Double?
     var maxAscent: Double?
+    var startDay: String?
+    var endDay: String?
 
     struct Invalid: LocalizedError {
         let message: String
@@ -89,10 +94,28 @@ struct Limits {
         if let low = minAscent, let high = maxAscent, low > high {
             throw Invalid(message: "Min ascent is greater than max ascent")
         }
+        startDay = settings.startDate.map(Limits.day)
+        endDay = settings.endDate.map(Limits.day)
+        if let low = startDay, let high = endDay, low > high {
+            throw Invalid(message: "Start date is after end date")
+        }
     }
 
-    /// An activity with no recorded value fails any limit set on that value.
-    func allows(distance: Double?, ascent: Double?) -> Bool {
+    /// The calendar day as the picker shows it, in the form Garmin expects.
+    static func day(_ date: Date) -> String {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "yyyy-MM-dd"
+        return formatter.string(from: date)
+    }
+
+    /// An activity with no recorded distance or ascent fails any limit set on it. An
+    /// unknown start day is accepted, because Garmin has already applied the date range.
+    func allows(distance: Double?, ascent: Double?, day: String?) -> Bool {
+        if let day {
+            if let startDay, day < startDay { return false }
+            if let endDay, day > endDay { return false }
+        }
         func within(_ value: Double?, _ low: Double?, _ high: Double?) -> Bool {
             if low == nil && high == nil { return true }
             guard let value else { return false }

@@ -7,12 +7,16 @@ struct GarminActivity: Decodable, Identifiable {
     let activityId: Int
     let activityName: String?
     let startTimeGMT: String?
+    let startTimeLocal: String?
     let activityType: Kind?
     let distance: Double?       // metres
     let elevationGain: Double?  // metres
     let hasPolyline: Bool?
 
     var id: Int { activityId }
+
+    /// The local start day, "yyyy-MM-dd".
+    var localDay: String? { startTimeLocal.map { String($0.prefix(10)) } }
 
     var startDate: Date? {
         guard let startTimeGMT else { return nil }
